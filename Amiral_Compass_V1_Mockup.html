@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Amiral Compass — V1 Clickable Mockup</title>
+<style>
+  :root {
+    --navy: #0D2E4A;
+    --mid: #1B5E8C;
+    --accent: #2E86C1;
+    --pale: #D5E8F0;
+    --bg: #F5F7FA;
+    --card: #FFFFFF;
+    --border: #E0E6ED;
+    --text: #1A2332;
+    --muted: #6B7788;
+    --green: #4CAF50;
+    --yellow: #FFA726;
+    --red: #EF5350;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Calibri, -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button { font-family: inherit; cursor: pointer; border: none; }
+  .btn { padding: 10px 18px; border-radius: 6px; font-weight: 600; font-size: 14px; transition: all 0.15s; }
+  .btn-primary { background: var(--navy); color: white; }
+  .btn-primary:hover { background: var(--mid); }
+  .btn-secondary { background: white; color: var(--navy); border: 1px solid var(--navy); }
+  .btn-secondary:hover { background: var(--pale); }
+  .btn-accept { background: var(--green); color: white; }
+  .btn-decline { background: white; color: var(--muted); border: 1px solid var(--border); }
+
+  /* Layout */
+  .topbar { background: var(--navy); color: white; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 8px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+  .logo { font-size: 20px; font-weight: 700; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; }
+  .logo-mark { width: 32px; height: 32px; background: var(--accent); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .role-switcher { display: flex; gap: 4px; background: rgba(255,255,255,0.1); padding: 4px; border-radius: 6px; }
+  .role-switcher button { background: transparent; color: white; padding: 6px 14px; border-radius: 4px; font-size: 13px; font-weight: 600; opacity: 0.7; }
+  .role-switcher button.active { background: var(--accent); opacity: 1; }
+  .user-chip { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+  .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; }
+
+  .app { display: flex; min-height: calc(100vh - 60px); }
+  .sidebar { width: 240px; background: white; border-right: 1px solid var(--border); padding: 24px 0; flex-shrink: 0; }
+  .sidebar h4 { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; padding: 0 24px 10px; }
+  .sidebar a { display: flex; align-items: center; gap: 12px; padding: 10px 24px; color: var(--text); font-size: 14px; font-weight: 500; border-left: 3px solid transparent; }
+  .sidebar a:hover { background: var(--pale); text-decoration: none; }
+  .sidebar a.active { border-left-color: var(--accent); background: var(--pale); color: var(--navy); font-weight: 700; }
+  .sidebar .icon { width: 18px; text-align: center; }
+
+  .main { flex: 1; padding: 32px 40px; max-width: 1200px; }
+  .page-title { font-size: 26px; color: var(--navy); margin-bottom: 4px; font-weight: 700; }
+  .page-sub { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+
+  /* Cards */
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 16px; }
+  .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .card-title { font-size: 16px; font-weight: 700; color: var(--navy); }
+  .card-link { font-size: 13px; }
+
+  /* Grids */
+  .grid { display: grid; gap: 16px; }
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+  /* KPI tiles */
+  .kpi { background: white; border: 1px solid var(--border); border-radius: 8px; padding: 18px; }
+  .kpi-label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .kpi-value { font-size: 28px; font-weight: 700; color: var(--navy); }
+  .kpi-delta { font-size: 12px; color: var(--green); margin-top: 4px; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; }
+  th { background: var(--navy); color: white; text-align: left; padding: 10px 12px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+  td { padding: 12px; border-bottom: 1px solid var(--border); font-size: 14px; vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--bg); }
+
+  /* Tags and badges */
+  .tag { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; background: var(--pale); color: var(--navy); margin: 2px; }
+  .tag-green { background: #E8F5E9; color: #2E7D32; }
+  .tag-yellow { background: #FFF3E0; color: #E65100; }
+  .tag-red { background: #FFEBEE; color: #C62828; }
+  .tag-blue { background: var(--pale); color: var(--navy); }
+
+  /* LP / Founder cards */
+  .person-card { display: flex; gap: 14px; padding: 14px; border: 1px solid var(--border); border-radius: 8px; background: white; }
+  .person-card:hover { border-color: var(--accent); box-shadow: 0 2px 8px rgba(46,134,193,0.1); cursor: pointer; }
+  .person-avatar { width: 56px; height: 56px; border-radius: 50%; background: var(--mid); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px; flex-shrink: 0; }
+  .person-info h4 { font-size: 15px; color: var(--navy); margin-bottom: 2px; }
+  .person-info .role { color: var(--muted); font-size: 12px; margin-bottom: 8px; }
+
+  /* Forms */
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; font-family: inherit;
+  }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* Match card */
+  .match-card { border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 20px; background: white; margin-bottom: 14px; }
+  .match-card h3 { color: var(--navy); font-size: 17px; margin-bottom: 4px; }
+  .match-card .context { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+  .match-reason { background: var(--pale); border-left: 3px solid var(--mid); padding: 10px 14px; border-radius: 4px; font-size: 13px; color: var(--navy); margin: 12px 0; font-style: italic; }
+  .actions { display: flex; gap: 10px; }
+
+  /* Progress */
+  .progress-wrap { background: var(--bg); height: 8px; border-radius: 4px; overflow: hidden; margin: 8px 0; }
+  .progress-bar { height: 100%; background: var(--accent); border-radius: 4px; }
+
+  /* Landing */
+  .landing { min-height: 100vh; background: linear-gradient(135deg, var(--navy) 0%, var(--mid) 100%); display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .landing-card { background: white; border-radius: 12px; padding: 48px; max-width: 480px; width: 100%; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+  .landing-logo { width: 64px; height: 64px; background: var(--accent); border-radius: 12px; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 28px; font-weight: 700; }
+  .landing h1 { color: var(--navy); font-size: 32px; margin-bottom: 8px; }
+  .landing p { color: var(--muted); margin-bottom: 28px; }
+  .sso-btn { display: block; width: 100%; padding: 14px; background: var(--navy); color: white; border-radius: 8px; font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+  .sso-btn:hover { background: var(--mid); text-decoration: none; color: white; }
+  .landing-help { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .role-pick { display: flex; gap: 8px; margin-top: 16px; }
+  .role-pick a { flex: 1; padding: 10px; background: var(--pale); color: var(--navy); border-radius: 6px; font-size: 13px; font-weight: 600; text-align: center; }
+  .role-pick a:hover { background: var(--accent); color: white; text-decoration: none; }
+
+  /* Status pill */
+  .status-pill { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+  .status-proposed { background: var(--pale); color: var(--navy); }
+  .status-scheduled { background: #FFF3E0; color: #E65100; }
+  .status-completed { background: #E8F5E9; color: #2E7D32; }
+  .status-matched { background: #E8F5E9; color: #2E7D32; }
+  .status-draft { background: #F5F5F5; color: var(--muted); }
+  .status-submitted { background: #FFF3E0; color: #E65100; }
+
+  /* Hide/show pages */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* Step indicator */
+  .steps { display: flex; gap: 8px; margin-bottom: 24px; }
+  .step { flex: 1; padding: 8px 12px; background: var(--bg); border-radius: 4px; font-size: 12px; color: var(--muted); text-align: center; font-weight: 600; }
+  .step.active { background: var(--accent); color: white; }
+  .step.done { background: var(--green); color: white; }
+
+  .mock-banner { background: var(--yellow); color: white; text-align: center; padding: 6px; font-size: 12px; font-weight: 600; }
+
+  /* Panel */
+  .panel { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: white; }
+  .panel-col { padding: 20px; }
+  .panel-col:first-child { border-right: 1px solid var(--border); background: #FAFBFC; }
+  .panel-col h4 { color: var(--navy); margin-bottom: 14px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* Questionnaire */
+  .q-section { border: 1px solid var(--border); border-radius: 8px; background: white; margin-bottom: 16px; overflow: hidden; }
+  .q-section-header { background: var(--navy); color: white; padding: 14px 20px; font-weight: 700; font-size: 15px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+  .q-section-header .chevron { transition: transform 0.2s; }
+  .q-section-header.open .chevron { transform: rotate(180deg); }
+  .q-section-body { padding: 20px; display: none; }
+  .q-section-body.open { display: block; }
+  .q-hint { background: var(--pale); border-left: 3px solid var(--accent); padding: 10px 14px; border-radius: 0 4px 4px 0; font-size: 13px; color: var(--navy); margin-bottom: 20px; font-style: italic; }
+  .q-number { color: var(--accent); font-weight: 700; margin-right: 6px; }
+  .q-question { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+  .q-sub { color: var(--muted); font-size: 12px; margin-bottom: 8px; font-style: italic; }
+  .q-block { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--bg); }
+  .q-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .rating-row { display: grid; grid-template-columns: 1fr repeat(5, 40px); gap: 4px; align-items: center; padding: 6px 0; }
+  .rating-row:nth-child(odd) { background: var(--bg); border-radius: 4px; padding-left: 8px; }
+  .rating-row label { font-size: 13px; }
+  .rating-row input[type="radio"] { margin: 0 auto; }
+  .rating-header { display: grid; grid-template-columns: 1fr repeat(5, 40px); gap: 4px; font-size: 11px; font-weight: 700; color: var(--muted); text-align: center; padding: 0 0 6px 0; border-bottom: 1px solid var(--border); margin-bottom: 6px; }
+  .check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .check-grid label { font-size: 13px; display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 4px; }
+  .check-grid label:hover { background: var(--pale); }
+  .format-table { width: 100%; font-size: 13px; }
+  .format-table td { padding: 8px 10px; vertical-align: top; }
+  .format-table tr:nth-child(even) td { background: var(--bg); }
+  .format-cat { background: var(--mid); color: white; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .format-cat td { padding: 8px 10px; }
+  .version-badge { display: inline-block; padding: 3px 10px; border-radius: 10px; font-size: 11px; font-weight: 700; }
+  .version-current { background: var(--green); color: white; }
+  .version-old { background: var(--bg); color: var(--muted); }
+  .version-row { display: flex; gap: 10px; align-items: center; padding: 10px; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 8px; cursor: pointer; }
+  .version-row:hover { border-color: var(--accent); background: #FAFBFC; }
+</style>
+</head>
+<body>
+
+<div class="mock-banner">CLICKABLE MOCKUP — Static screens for V1 product review. Not a functional build.</div>
+
+<!-- ============ LANDING / SSO ============ -->
+<div id="landing" class="page active">
+  <div class="landing">
+    <div class="landing-card">
+      <div class="landing-logo">A</div>
+      <h1>Amiral Compass</h1>
+      <p>Structured expertise matching between Amiral LPs and portfolio founders.</p>
+      <a href="#lp" class="sso-btn" onclick="nav('lp-dashboard','lp')">Sign in with Amiral</a>
+      <div class="landing-help">Single sign-on via your Amiral account.<br>No separate password needed.</div>
+      <div class="role-pick">
+        <a href="#" onclick="nav('lp-dashboard','lp'); return false;">Demo as LP</a>
+        <a href="#" onclick="nav('founder-dashboard','founder'); return false;">Demo as Founder</a>
+        <a href="#" onclick="nav('admin-dashboard','admin'); return false;">Demo as Admin</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Topbar + sidebar shell for app pages -->
+<div id="shell" style="display:none;">
+  <div class="topbar">
+    <div class="logo"><div class="logo-mark">A</div> COMPASS</div>
+    <div class="role-switcher">
+      <button id="role-lp" onclick="switchRole('lp')">LP View</button>
+      <button id="role-founder" onclick="switchRole('founder')">Founder View</button>
+      <button id="role-admin" onclick="switchRole('admin')">Admin View</button>
+    </div>
+    <div class="user-chip">
+      <span id="user-name">Sarah Chen</span>
+      <div class="avatar" id="user-avatar">SC</div>
+      <a href="#" onclick="nav('landing',null); return false;" style="color:white; font-size:12px; margin-left:10px;">Sign out</a>
+    </div>
+  </div>
+
+  <div class="app">
+    <!-- LP Sidebar -->
+    <div class="sidebar" id="sidebar-lp">
+      <h4>LP Workspace</h4>
+      <a href="#" onclick="nav('lp-dashboard','lp'); return false;" data-page="lp-dashboard"><span class="icon">⌂</span> Dashboard</a>
+      <a href="#" onclick="nav('lp-needs','lp'); return false;" data-page="lp-needs"><span class="icon">◉</span> Portco Needs</a>
+      <a href="#" onclick="nav('lp-matches','lp'); return false;" data-page="lp-matches"><span class="icon">↔</span> Matches <span class="tag tag-yellow" style="margin-left:auto;">2</span></a>
+      <a href="#" onclick="nav('lp-sessions','lp'); return false;" data-page="lp-sessions"><span class="icon">▦</span> My Sessions</a>
+      <a href="#" onclick="nav('lp-profile','lp'); return false;" data-page="lp-profile"><span class="icon">◐</span> My Profile</a>
+      <a href="#" onclick="nav('lp-intake','lp'); return false;" data-page="lp-intake"><span class="icon">✎</span> Intake</a>
+    </div>
+
+    <!-- Founder Sidebar -->
+    <div class="sidebar" id="sidebar-founder" style="display:none;">
+      <h4>Founder Workspace</h4>
+      <a href="#" onclick="nav('founder-dashboard','founder'); return false;" data-page="founder-dashboard"><span class="icon">⌂</span> Dashboard</a>
+      <a href="#" onclick="nav('founder-lps','founder'); return false;" data-page="founder-lps"><span class="icon">◉</span> LP Directory</a>
+      <a href="#" onclick="nav('founder-needs','founder'); return false;" data-page="founder-needs"><span class="icon">▤</span> My Needs</a>
+      <a href="#" onclick="nav('founder-new-need','founder'); return false;" data-page="founder-new-need"><span class="icon">+</span> New Need</a>
+      <a href="#" onclick="nav('founder-matches','founder'); return false;" data-page="founder-matches"><span class="icon">↔</span> Matches <span class="tag tag-yellow" style="margin-left:auto;">1</span></a>
+      <a href="#" onclick="nav('founder-sessions','founder'); return false;" data-page="founder-sessions"><span class="icon">▦</span> My Sessions</a>
+      <a href="#" onclick="nav('founder-profile','founder'); return false;" data-page="founder-profile"><span class="icon">◐</span> Company Profile</a>
+      <a href="#" onclick="nav('founder-questionnaire','founder'); return false;" data-page="founder-questionnaire"><span class="icon">📋</span> Deep-Dive Q</a>
+    </div>
+
+    <!-- Admin Sidebar -->
+    <div class="sidebar" id="sidebar-admin" style="display:none;">
+      <h4>Admin</h4>
+      <a href="#" onclick="nav('admin-dashboard','admin'); return false;" data-page="admin-dashboard"><span class="icon">⌂</span> Dashboard</a>
+      <a href="#" onclick="nav('admin-orchestration','admin'); return false;" data-page="admin-orchestration"><span class="icon">↔</span> Match Orchestration</a>
+      <a href="#" onclick="nav('admin-users','admin'); return false;" data-page="admin-users"><span class="icon">◉</span> Users</a>
+      <a href="#" onclick="nav('admin-feedback','admin'); return false;" data-page="admin-feedback"><span class="icon">★</span> Feedback</a>
+      <a href="#" onclick="nav('admin-questionnaires','admin'); return false;" data-page="admin-questionnaires"><span class="icon">📋</span> Questionnaires</a>
+    </div>
+
+    <div class="main">
+
+      <!-- ===== LP DASHBOARD ===== -->
+      <div id="lp-dashboard" class="page">
+        <h1 class="page-title">Welcome back, Sarah</h1>
+        <p class="page-sub">Here's what's happening across Amiral Compass this week.</p>
+
+        <div class="grid grid-4" style="margin-bottom:24px;">
+          <div class="kpi"><div class="kpi-label">Open Needs</div><div class="kpi-value">7</div><div class="kpi-delta">3 new this week</div></div>
+          <div class="kpi"><div class="kpi-label">Pending Matches</div><div class="kpi-value">2</div><div class="kpi-delta">Awaiting your reply</div></div>
+          <div class="kpi"><div class="kpi-label">Upcoming Sessions</div><div class="kpi-value">1</div><div class="kpi-delta">Next: Thu 2pm</div></div>
+          <div class="kpi"><div class="kpi-label">Availability</div><div class="kpi-value">4h</div><div class="kpi-delta">of 8h/month</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div class="card-title">Pending Matches</div><a href="#" onclick="nav('lp-matches','lp'); return false;" class="card-link">View all →</a></div>
+          <div class="match-card">
+            <h3>Boost Security — AppSec Pricing Strategy</h3>
+            <div class="context">Series A · Cybersecurity · Medium urgency</div>
+            <div class="match-reason">Amiral's note: Sarah led pricing at a similar AppSec company through Series A → B; Boost needs exactly this playbook in the next 6 weeks.</div>
+            <div class="actions">
+              <button class="btn btn-accept">Accept Match</button>
+              <button class="btn btn-decline">Decline</button>
+              <button class="btn btn-secondary">View Need</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Open Portco Needs</div><a href="#" onclick="nav('lp-needs','lp'); return false;" class="card-link">Browse all →</a></div>
+            <div style="padding:10px 0; border-bottom:1px solid var(--border);"><strong style="color:var(--navy);">Maket</strong> · Enterprise GTM playbook <span class="tag tag-red">High</span></div>
+            <div style="padding:10px 0; border-bottom:1px solid var(--border);"><strong style="color:var(--navy);">Maxa</strong> · Hiring VP Eng <span class="tag tag-yellow">Medium</span></div>
+            <div style="padding:10px 0;"><strong style="color:var(--navy);">Heylist</strong> · Consumer growth loops <span class="tag tag-blue">Low</span></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Upcoming Sessions</div><a href="#" onclick="nav('lp-sessions','lp'); return false;" class="card-link">All sessions →</a></div>
+            <div style="padding:12px; background:var(--pale); border-radius:6px;">
+              <strong style="color:var(--navy);">Maket — Enterprise GTM</strong><br>
+              <span style="color:var(--muted); font-size:13px;">Thursday, Apr 23 · 2:00 PM EST · 45 min</span><br>
+              <a href="#" style="font-size:13px;">View agenda & founder brief</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== LP NEEDS BROWSER ===== -->
+      <div id="lp-needs" class="page">
+        <h1 class="page-title">Portco Needs</h1>
+        <p class="page-sub">Open needs across the Amiral portfolio. Flag any where you can help — Amiral will curate the match.</p>
+
+        <div class="card" style="padding:14px;">
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <select style="padding:8px; border:1px solid var(--border); border-radius:4px;"><option>All sectors</option><option>AI</option><option>B2B SaaS</option><option>Security</option><option>Consumer</option></select>
+            <select style="padding:8px; border:1px solid var(--border); border-radius:4px;"><option>All urgencies</option><option>High</option><option>Medium</option><option>Low</option></select>
+            <select style="padding:8px; border:1px solid var(--border); border-radius:4px;"><option>All topics</option><option>GTM</option><option>Pricing</option><option>Hiring</option><option>Fundraising</option></select>
+            <input type="text" placeholder="Search needs..." style="padding:8px; border:1px solid var(--border); border-radius:4px; flex:1;">
+          </div>
+        </div>
+
+        <table style="background:white; border-radius:8px; overflow:hidden;">
+          <thead><tr><th>Portco</th><th>Need</th><th>Topic</th><th>Urgency</th><th>Posted</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><strong>Maket</strong></td><td>Build enterprise GTM motion from PLG base</td><td><span class="tag">GTM</span></td><td><span class="tag tag-red">High</span></td><td>2 days ago</td><td><button class="btn btn-secondary">I'm interested</button></td></tr>
+            <tr><td><strong>Boost Security</strong></td><td>AppSec pricing strategy Series A → B</td><td><span class="tag">Pricing</span></td><td><span class="tag tag-yellow">Medium</span></td><td>5 days ago</td><td><button class="btn btn-secondary">I'm interested</button></td></tr>
+            <tr><td><strong>Maxa</strong></td><td>Hiring VP Engineering in Montreal</td><td><span class="tag">Hiring</span></td><td><span class="tag tag-yellow">Medium</span></td><td>1 week ago</td><td><button class="btn btn-secondary">I'm interested</button></td></tr>
+            <tr><td><strong>Heylist</strong></td><td>Consumer growth loop design</td><td><span class="tag">Growth</span></td><td><span class="tag tag-blue">Low</span></td><td>2 weeks ago</td><td><button class="btn btn-secondary">I'm interested</button></td></tr>
+            <tr><td><strong>Maket</strong></td><td>Series B fundraising positioning</td><td><span class="tag">Fundraising</span></td><td><span class="tag tag-yellow">Medium</span></td><td>3 weeks ago</td><td><button class="btn btn-secondary">I'm interested</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ===== LP MATCHES ===== -->
+      <div id="lp-matches" class="page">
+        <h1 class="page-title">Match Inbox</h1>
+        <p class="page-sub">Matches proposed by Amiral. Accept any you'd like to engage with — Amiral will make the intro.</p>
+
+        <div class="match-card">
+          <h3>Boost Security — AppSec Pricing Strategy</h3>
+          <div class="context">Series A · Cybersecurity · Medium urgency · Proposed 2 days ago</div>
+          <p style="margin:10px 0; font-size:14px;"><strong>Founder:</strong> Alex Kim, CEO · <strong>Time window:</strong> Next 6 weeks</p>
+          <div class="match-reason">Amiral's note: Sarah led pricing at a similar AppSec company through Series A → B; Boost needs exactly this playbook in the next 6 weeks.</div>
+          <div class="actions">
+            <button class="btn btn-accept">Accept Match</button>
+            <button class="btn btn-decline">Decline</button>
+            <button class="btn btn-secondary">View Portco Brief</button>
+          </div>
+        </div>
+
+        <div class="match-card">
+          <h3>Maket — Enterprise GTM Strategy</h3>
+          <div class="context">Seed · AI · High urgency · Proposed 4 days ago</div>
+          <p style="margin:10px 0; font-size:14px;"><strong>Founder:</strong> Jamie Rivera, CEO · <strong>Time window:</strong> Next 4 weeks</p>
+          <div class="match-reason">Amiral's note: Your experience moving a PLG product into enterprise land is exactly what Maket needs as they graduate their top 20 accounts.</div>
+          <div class="actions">
+            <button class="btn btn-accept">Accept Match</button>
+            <button class="btn btn-decline">Decline</button>
+            <button class="btn btn-secondary">View Portco Brief</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== LP SESSIONS ===== -->
+      <div id="lp-sessions" class="page">
+        <h1 class="page-title">My Sessions</h1>
+        <p class="page-sub">Your past and upcoming Compass Sessions.</p>
+        <h3 style="color:var(--navy); margin:16px 0;">Upcoming</h3>
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <strong style="color:var(--navy); font-size:16px;">Maket — Enterprise GTM</strong><br>
+              <span style="color:var(--muted);">Thursday, Apr 23 · 2:00 PM EST</span>
+            </div>
+            <button class="btn btn-secondary">View Prep Notes</button>
+          </div>
+        </div>
+        <h3 style="color:var(--navy); margin:24px 0 16px;">Past</h3>
+        <table style="background:white; border-radius:8px; overflow:hidden;">
+          <thead><tr><th>Portco</th><th>Topic</th><th>Date</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><strong>Maxa</strong></td><td>Pricing for ERP+AI</td><td>Mar 15, 2026</td><td><span class="status-pill status-completed">Completed</span></td><td><a href="#">Leave feedback</a></td></tr>
+            <tr><td><strong>Heylist</strong></td><td>Consumer retention</td><td>Feb 8, 2026</td><td><span class="status-pill status-completed">Completed</span></td><td style="color:var(--green);">✓ Feedback given</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ===== LP PROFILE ===== -->
+      <div id="lp-profile" class="page">
+        <h1 class="page-title">My Profile</h1>
+        <p class="page-sub">Keep this updated so Amiral matches you well.</p>
+        <div class="card">
+          <div class="form-row">
+            <div class="form-group"><label>Full Name</label><input value="Sarah Chen"></div>
+            <div class="form-group"><label>Title</label><input value="Former Head of GTM, Snyk"></div>
+          </div>
+          <div class="form-group"><label>Firm</label><input value="Chen Capital"></div>
+          <div class="form-group"><label>Bio</label><textarea>15+ years scaling B2B security and developer tools. Led GTM at Snyk from Series B through IPO. Now angel investor and LP.</textarea></div>
+          <div class="form-group">
+            <label>Expertise Tags</label>
+            <div style="padding:8px; border:1px solid var(--border); border-radius:6px;">
+              <span class="tag">GTM</span> <span class="tag">Pricing</span> <span class="tag">Enterprise Sales</span> <span class="tag">Developer Tools</span> <span class="tag">Security</span> <span class="tag">Hiring</span>
+              <button class="btn btn-secondary" style="margin-left:8px; padding:4px 10px; font-size:12px;">+ Add tag</button>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Sectors</label><div style="padding:8px; border:1px solid var(--border); border-radius:6px;"><span class="tag">B2B SaaS</span> <span class="tag">Security</span> <span class="tag">DevTools</span></div></div>
+            <div class="form-group"><label>Availability (hrs/month)</label><input type="number" value="8"></div>
+          </div>
+          <button class="btn btn-primary">Save Profile</button>
+        </div>
+      </div>
+
+      <!-- ===== LP INTAKE ===== -->
+      <div id="lp-intake" class="page">
+        <h1 class="page-title">Compass Intake</h1>
+        <p class="page-sub">A one-time questionnaire so we can match you well. ~10 minutes.</p>
+        <div class="steps">
+          <div class="step done">1. Expertise ✓</div>
+          <div class="step active">2. Preferences</div>
+          <div class="step">3. Availability</div>
+          <div class="step">4. Review</div>
+        </div>
+        <div class="card">
+          <h3 style="color:var(--navy); margin-bottom:16px;">Engagement Preferences</h3>
+          <div class="form-group"><label>What kinds of engagements do you prefer?</label>
+            <div>
+              <label style="font-weight:normal; display:inline-flex; align-items:center; gap:6px; margin-right:14px;"><input type="checkbox" checked> 1:1 office hours</label>
+              <label style="font-weight:normal; display:inline-flex; align-items:center; gap:6px; margin-right:14px;"><input type="checkbox" checked> Deep-dive sessions</label>
+              <label style="font-weight:normal; display:inline-flex; align-items:center; gap:6px; margin-right:14px;"><input type="checkbox"> Recurring mentoring</label>
+              <label style="font-weight:normal; display:inline-flex; align-items:center; gap:6px;"><input type="checkbox"> Intros to my network</label>
+            </div>
+          </div>
+          <div class="form-group"><label>Preferred portfolio stages</label>
+            <div><span class="tag">Seed</span> <span class="tag">Series A</span> <span class="tag">Series B</span></div>
+          </div>
+          <div class="form-group"><label>Anything you'd rather NOT help with?</label><textarea placeholder="Optional"></textarea></div>
+          <div style="display:flex; justify-content:space-between; margin-top:20px;">
+            <button class="btn btn-secondary">← Back</button>
+            <button class="btn btn-primary">Continue →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== FOUNDER DASHBOARD ===== -->
+      <div id="founder-dashboard" class="page">
+        <h1 class="page-title">Welcome back, Jamie</h1>
+        <p class="page-sub">Here's your Compass summary for Maket.</p>
+
+        <div class="grid grid-4" style="margin-bottom:24px;">
+          <div class="kpi"><div class="kpi-label">Active Needs</div><div class="kpi-value">3</div><div class="kpi-delta">1 matched</div></div>
+          <div class="kpi"><div class="kpi-label">Pending Matches</div><div class="kpi-value">1</div><div class="kpi-delta">To review</div></div>
+          <div class="kpi"><div class="kpi-label">Sessions Held</div><div class="kpi-value">2</div><div class="kpi-delta">since Jan</div></div>
+          <div class="kpi"><div class="kpi-label">LPs in Network</div><div class="kpi-value">22</div><div class="kpi-delta">with relevant skills</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div class="card-title">New Match Proposed</div><a href="#" onclick="nav('founder-matches','founder'); return false;" class="card-link">View →</a></div>
+          <div class="match-card">
+            <h3>Sarah Chen — Enterprise GTM</h3>
+            <div class="context">Former Head of GTM, Snyk · 15+ years B2B</div>
+            <div class="match-reason">Amiral's note: Sarah led the exact PLG-to-enterprise motion you're planning at Maket. Perfect fit for your open GTM need.</div>
+            <div class="actions">
+              <button class="btn btn-accept">Accept Match</button>
+              <button class="btn btn-decline">Decline</button>
+              <button class="btn btn-secondary">View LP Profile</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-header"><div class="card-title">My Active Needs</div><a href="#" onclick="nav('founder-needs','founder'); return false;" class="card-link">Manage →</a></div>
+            <div style="padding:10px 0; border-bottom:1px solid var(--border);">Enterprise GTM motion <span class="status-pill status-matched">Matched</span></div>
+            <div style="padding:10px 0; border-bottom:1px solid var(--border);">Series B positioning <span class="status-pill status-submitted">Submitted</span></div>
+            <div style="padding:10px 0;">Hiring Head of Sales <span class="status-pill status-draft">Draft</span></div>
+          </div>
+          <div class="card" style="border-left:4px solid var(--accent);">
+            <div class="card-header"><div class="card-title">Deep-Dive Questionnaire</div><a href="#" onclick="nav('founder-questionnaire','founder'); return false;" class="card-link">Open →</a></div>
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div style="flex:1;"><div class="progress-wrap"><div class="progress-bar" style="width:100%;"></div></div></div>
+              <span style="font-size:13px; font-weight:600; color:var(--green);">Complete</span>
+            </div>
+            <p style="font-size:12px; color:var(--muted); margin-top:8px;">Last updated Apr 15 · v2 · <a href="#" onclick="nav('founder-questionnaire','founder'); return false;">Review or update your answers</a></p>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Recommended LPs</div><a href="#" onclick="nav('founder-lps','founder'); return false;" class="card-link">Directory →</a></div>
+            <div style="padding:10px 0; border-bottom:1px solid var(--border);"><strong>Marcus Reid</strong> · Enterprise Sales, ex-Datadog</div>
+            <div style="padding:10px 0; border-bottom:1px solid var(--border);"><strong>Priya Patel</strong> · Fundraising, ex-Salesforce Ventures</div>
+            <div style="padding:10px 0;"><strong>Elena Vasquez</strong> · Hiring, ex-Shopify</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== FOUNDER LP DIRECTORY ===== -->
+      <div id="founder-lps" class="page">
+        <h1 class="page-title">LP Directory</h1>
+        <p class="page-sub">Browse the full Compass Network. Request an intro through Amiral for anyone relevant.</p>
+
+        <div class="card" style="padding:14px;">
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <input type="text" placeholder="Search by name or skill..." style="padding:8px; border:1px solid var(--border); border-radius:4px; flex:1;">
+            <select style="padding:8px; border:1px solid var(--border); border-radius:4px;"><option>All expertise</option><option>GTM</option><option>Pricing</option><option>Hiring</option></select>
+            <select style="padding:8px; border:1px solid var(--border); border-radius:4px;"><option>All sectors</option><option>B2B SaaS</option><option>Security</option></select>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="person-card" onclick="nav('founder-lp-detail','founder')">
+            <div class="person-avatar">SC</div>
+            <div class="person-info">
+              <h4>Sarah Chen</h4>
+              <div class="role">Former Head of GTM, Snyk · Chen Capital</div>
+              <span class="tag">GTM</span> <span class="tag">Pricing</span> <span class="tag">Enterprise Sales</span>
+            </div>
+          </div>
+          <div class="person-card">
+            <div class="person-avatar" style="background:#8E44AD;">MR</div>
+            <div class="person-info">
+              <h4>Marcus Reid</h4>
+              <div class="role">VP Sales, ex-Datadog</div>
+              <span class="tag">Enterprise Sales</span> <span class="tag">B2B SaaS</span>
+            </div>
+          </div>
+          <div class="person-card">
+            <div class="person-avatar" style="background:#16A085;">PP</div>
+            <div class="person-info">
+              <h4>Priya Patel</h4>
+              <div class="role">Partner, ex-Salesforce Ventures</div>
+              <span class="tag">Fundraising</span> <span class="tag">Board</span>
+            </div>
+          </div>
+          <div class="person-card">
+            <div class="person-avatar" style="background:#D35400;">EV</div>
+            <div class="person-info">
+              <h4>Elena Vasquez</h4>
+              <div class="role">CPO, ex-Shopify</div>
+              <span class="tag">Hiring</span> <span class="tag">Product</span> <span class="tag">Consumer</span>
+            </div>
+          </div>
+          <div class="person-card">
+            <div class="person-avatar" style="background:#C0392B;">DK</div>
+            <div class="person-info">
+              <h4>David Kim</h4>
+              <div class="role">CTO, ex-Stripe</div>
+              <span class="tag">Engineering</span> <span class="tag">Payments</span>
+            </div>
+          </div>
+          <div class="person-card">
+            <div class="person-avatar" style="background:#2980B9;">AR</div>
+            <div class="person-info">
+              <h4>Amira Rossi</h4>
+              <div class="role">CISO, Fortune 500</div>
+              <span class="tag">Security</span> <span class="tag">Compliance</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== FOUNDER LP DETAIL ===== -->
+      <div id="founder-lp-detail" class="page">
+        <a href="#" onclick="nav('founder-lps','founder'); return false;" style="font-size:13px;">← Back to Directory</a>
+        <div class="card" style="margin-top:16px;">
+          <div style="display:flex; gap:20px;">
+            <div class="person-avatar" style="width:80px; height:80px; font-size:28px;">SC</div>
+            <div style="flex:1;">
+              <h2 style="color:var(--navy);">Sarah Chen</h2>
+              <p style="color:var(--muted); margin:4px 0 12px;">Former Head of GTM, Snyk · Chen Capital</p>
+              <p style="font-size:14px; line-height:1.6;">15+ years scaling B2B security and developer tools. Led GTM at Snyk from Series B through IPO. Now angel investor and LP in multiple early-stage funds including Amiral.</p>
+            </div>
+            <button class="btn btn-primary">Request Intro via Amiral</button>
+          </div>
+          <div style="margin-top:20px; padding-top:20px; border-top:1px solid var(--border);">
+            <h4 style="color:var(--navy); margin-bottom:10px;">Expertise</h4>
+            <span class="tag">GTM</span> <span class="tag">Pricing</span> <span class="tag">Enterprise Sales</span> <span class="tag">Developer Tools</span> <span class="tag">Security</span> <span class="tag">Hiring</span>
+            <h4 style="color:var(--navy); margin:16px 0 10px;">Sectors</h4>
+            <span class="tag">B2B SaaS</span> <span class="tag">Security</span> <span class="tag">DevTools</span>
+            <h4 style="color:var(--navy); margin:16px 0 10px;">Preferred Engagements</h4>
+            <p style="font-size:14px;">1:1 office hours · Deep-dive sessions · Intros to network</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== FOUNDER NEEDS ===== -->
+      <div id="founder-needs" class="page">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <h1 class="page-title">My Needs</h1>
+            <p class="page-sub">Track your submitted needs and their matching status.</p>
+          </div>
+          <button class="btn btn-primary" onclick="nav('founder-new-need','founder')">+ New Need</button>
+        </div>
+
+        <table style="background:white; border-radius:8px; overflow:hidden;">
+          <thead><tr><th>Need</th><th>Topic</th><th>Urgency</th><th>Submitted</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><strong>Enterprise GTM motion</strong></td><td><span class="tag">GTM</span></td><td><span class="tag tag-red">High</span></td><td>Apr 10</td><td><span class="status-pill status-matched">Matched</span></td><td><a href="#" onclick="nav('founder-matches','founder'); return false;">View match</a></td></tr>
+            <tr><td><strong>Series B positioning</strong></td><td><span class="tag">Fundraising</span></td><td><span class="tag tag-yellow">Medium</span></td><td>Apr 8</td><td><span class="status-pill status-submitted">Submitted</span></td><td>Awaiting match</td></tr>
+            <tr><td><strong>Hiring Head of Sales</strong></td><td><span class="tag">Hiring</span></td><td><span class="tag tag-yellow">Medium</span></td><td>—</td><td><span class="status-pill status-draft">Draft</span></td><td><a href="#">Continue editing</a></td></tr>
+            <tr><td><strong>Customer advisory board</strong></td><td><span class="tag">Advisory</span></td><td><span class="tag tag-blue">Low</span></td><td>Mar 2</td><td><span class="status-pill status-completed">Closed</span></td><td>2 sessions held</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ===== FOUNDER NEW NEED ===== -->
+      <div id="founder-new-need" class="page">
+        <h1 class="page-title">Submit a New Need</h1>
+        <p class="page-sub">Tell Amiral what help would move the needle. We'll curate LP matches within 5 days.</p>
+
+        <div class="card">
+          <div class="form-group"><label>Short title *</label><input placeholder="e.g., Enterprise GTM motion from PLG base"></div>
+          <div class="form-row">
+            <div class="form-group"><label>Topic *</label><select><option>Select...</option><option>GTM</option><option>Pricing</option><option>Hiring</option><option>Fundraising</option><option>Product</option><option>Engineering</option><option>Operations</option></select></div>
+            <div class="form-group"><label>Urgency *</label><select><option>Medium</option><option>High</option><option>Low</option></select></div>
+          </div>
+          <div class="form-group"><label>Context * <span style="color:var(--muted); font-weight:normal;">(What's the situation? What have you tried?)</span></label><textarea rows="5" placeholder="Be specific. The richer the context, the better the match."></textarea></div>
+          <div class="form-row">
+            <div class="form-group"><label>Preferred LP profile</label><input placeholder="e.g., Operator who scaled similar B2B product past $10M ARR"></div>
+            <div class="form-group"><label>Time window</label><input placeholder="e.g., Next 4 weeks"></div>
+          </div>
+          <div class="form-group"><label>Engagement type</label>
+            <div>
+              <label style="font-weight:normal; display:inline-flex; align-items:center; gap:6px; margin-right:14px;"><input type="checkbox" checked> 1:1 session</label>
+              <label style="font-weight:normal; display:inline-flex; align-items:center; gap:6px; margin-right:14px;"><input type="checkbox"> Deep-dive workshop</label>
+              <label style="font-weight:normal; display:inline-flex; align-items:center; gap:6px;"><input type="checkbox"> Ongoing mentoring</label>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; margin-top:20px;">
+            <button class="btn btn-primary">Submit Need</button>
+            <button class="btn btn-secondary">Save as Draft</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== FOUNDER MATCHES ===== -->
+      <div id="founder-matches" class="page">
+        <h1 class="page-title">Match Inbox</h1>
+        <p class="page-sub">LPs Amiral has proposed for your open needs.</p>
+        <div class="match-card">
+          <h3>Sarah Chen for your "Enterprise GTM motion" need</h3>
+          <div class="context">Former Head of GTM, Snyk · 15+ years B2B · Series A-B experience</div>
+          <div class="match-reason">Amiral's note: Sarah led the exact PLG-to-enterprise motion you're planning. She's seen every failure mode and has a concrete playbook — perfect fit.</div>
+          <div class="actions">
+            <button class="btn btn-accept">Accept Match</button>
+            <button class="btn btn-decline">Decline</button>
+            <button class="btn btn-secondary" onclick="nav('founder-lp-detail','founder')">View LP Profile</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== FOUNDER SESSIONS ===== -->
+      <div id="founder-sessions" class="page">
+        <h1 class="page-title">My Sessions</h1>
+        <p class="page-sub">Compass Sessions scheduled and completed.</p>
+        <h3 style="color:var(--navy); margin:16px 0;">Upcoming</h3>
+        <div class="card">
+          <strong style="color:var(--navy);">Sarah Chen — Enterprise GTM</strong><br>
+          <span style="color:var(--muted);">Thursday, Apr 23 · 2:00 PM EST</span>
+          <div style="margin-top:12px;"><button class="btn btn-secondary">Fill Prep Template</button></div>
+        </div>
+        <h3 style="color:var(--navy); margin:24px 0 16px;">Past</h3>
+        <table style="background:white; border-radius:8px; overflow:hidden;">
+          <thead><tr><th>LP</th><th>Topic</th><th>Date</th><th>Feedback</th></tr></thead>
+          <tbody>
+            <tr><td>Marcus Reid</td><td>Enterprise Sales Hiring</td><td>Mar 20, 2026</td><td><a href="#">Give feedback</a></td></tr>
+            <tr><td>Elena Vasquez</td><td>Product strategy</td><td>Feb 22, 2026</td><td style="color:var(--green);">✓ Submitted</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ===== FOUNDER PROFILE ===== -->
+      <div id="founder-profile" class="page">
+        <h1 class="page-title">Company Profile</h1>
+        <p class="page-sub">Visible to LPs when you're matched.</p>
+        <div class="card">
+          <div class="form-row">
+            <div class="form-group"><label>Company Name</label><input value="Maket"></div>
+            <div class="form-group"><label>Stage</label><select><option>Seed</option><option selected>Series A</option><option>Series B</option></select></div>
+          </div>
+          <div class="form-group"><label>Sectors</label><div style="padding:8px; border:1px solid var(--border); border-radius:6px;"><span class="tag">AI</span> <span class="tag">Consumer</span></div></div>
+          <div class="form-group"><label>Short Description</label><textarea>Maket is an AI-native consumer product that turns ideas into ready-to-ship designs.</textarea></div>
+          <div class="form-group"><label>Current Focus Areas</label><textarea>Moving from PLG-only to a hybrid motion with a top-down enterprise effort. Hiring our first enterprise AE. Series B prep for Q4.</textarea></div>
+          <button class="btn btn-primary">Save Profile</button>
+        </div>
+      </div>
+
+      <!-- ===== FOUNDER DEEP-DIVE QUESTIONNAIRE ===== -->
+      <div id="founder-questionnaire" class="page">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <div>
+            <h1 class="page-title">Deep-Dive Questionnaire</h1>
+            <p class="page-sub">Your comprehensive profile for LP matching. Update anytime — Amiral sees the latest version.</p>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <button class="btn btn-secondary" onclick="document.getElementById('version-panel').style.display = document.getElementById('version-panel').style.display === 'none' ? 'block' : 'none'">Version History</button>
+            <button class="btn btn-primary" id="q-save-btn">Save Changes</button>
+          </div>
+        </div>
+
+        <!-- Version history panel -->
+        <div id="version-panel" class="card" style="display:none; margin-bottom:16px; border-left:4px solid var(--accent);">
+          <div class="card-title" style="margin-bottom:12px;">Saved Versions</div>
+          <div class="version-row">
+            <span class="version-badge version-current">Current</span>
+            <div style="flex:1;"><strong>Spring 2026 Update</strong><br><span style="color:var(--muted); font-size:12px;">Saved Apr 15, 2026 · All sections complete</span></div>
+            <a href="#" style="font-size:13px;">View</a>
+          </div>
+          <div class="version-row">
+            <span class="version-badge version-old">v1</span>
+            <div style="flex:1;"><strong>Initial Intake</strong><br><span style="color:var(--muted); font-size:12px;">Saved Mar 1, 2026 · Sections A-C complete</span></div>
+            <a href="#" style="font-size:13px;">View</a> <a href="#" style="font-size:13px; margin-left:8px;">Compare</a>
+          </div>
+          <p style="font-size:12px; color:var(--muted); margin-top:10px;">All versions are saved permanently. Amiral uses the latest version for matching.</p>
+        </div>
+
+        <!-- Company context header -->
+        <div class="card" style="border-left: 4px solid var(--navy);">
+          <div class="form-row" style="grid-template-columns: 1fr 1fr 1fr;">
+            <div class="form-group"><label>Company Name</label><input value="Maket"></div>
+            <div class="form-group"><label>Founder(s) Present</label><input value="Jamie Rivera, CEO"></div>
+            <div class="form-group"><label>Stage</label><select><option>Seed</option><option selected>Series A</option><option>Series B</option></select></div>
+          </div>
+          <div class="form-row" style="grid-template-columns: 1fr 1fr 1fr;">
+            <div class="form-group"><label>ARR / Revenue Stage</label><input value="$1.2M ARR"></div>
+            <div class="form-group"><label>Runway (months)</label><input type="number" value="18"></div>
+            <div class="form-group"><label>Date</label><input type="date" value="2026-04-15"></div>
+          </div>
+        </div>
+
+        <!-- Section A -->
+        <div class="q-section">
+          <div class="q-section-header open" onclick="toggleSection(this)">
+            A — Where You Are Right Now
+            <span class="chevron">▼</span>
+          </div>
+          <div class="q-section-body open">
+            <div class="q-hint">This section helps us understand the gap between where you are today and where you need to be in the next 6-12 months — and what's standing in the way.</div>
+
+            <div class="q-block">
+              <div class="q-question"><span class="q-number">1.</span> What is the single most important thing your company needs to accomplish in the next 90 days — and what does success look like?</div>
+              <textarea class="form-group" style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:6px; font-size:14px; font-family:inherit; min-height:80px;" placeholder="Be as specific as possible...">Close our first 3 enterprise accounts from PLG pipeline. Success = $150K+ in new ACV from accounts that started as self-serve.</textarea>
+            </div>
+
+            <div class="q-block">
+              <div class="q-question"><span class="q-number">2.</span> What is the biggest obstacle standing between you and that goal?</div>
+              <div class="q-sub">Is it internal (team, product, process) or external (market, competition, access, or something else)?</div>
+              <textarea class="form-group" style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:6px; font-size:14px; font-family:inherit; min-height:80px;" placeholder="Internal or external...">Internal — we don't have anyone on the team who has run an enterprise sales cycle. Our PLG motion works but we keep losing deals at the procurement/legal stage.</textarea>
+            </div>
+
+            <div class="q-block">
+              <div class="q-question"><span class="q-number">3.</span> Rate the severity of the following challenges right now.</div>
+              <div class="q-sub">1 = low / not a challenge — 5 = critical / top-of-mind blocker</div>
+              <div class="rating-header">
+                <span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+              </div>
+              <div class="rating-row"><label>Closing / converting pipeline into paying customers</label><input type="radio" name="r1"><input type="radio" name="r1"><input type="radio" name="r1"><input type="radio" name="r1" checked><input type="radio" name="r1"></div>
+              <div class="rating-row"><label>Getting in front of the right decision-makers (ICP)</label><input type="radio" name="r2"><input type="radio" name="r2"><input type="radio" name="r2" checked><input type="radio" name="r2"><input type="radio" name="r2"></div>
+              <div class="rating-row"><label>Clearly articulating and proving ROI to prospects</label><input type="radio" name="r3"><input type="radio" name="r3"><input type="radio" name="r3"><input type="radio" name="r3" checked><input type="radio" name="r3"></div>
+              <div class="rating-row"><label>Hiring — finding and landing the right people</label><input type="radio" name="r4"><input type="radio" name="r4"><input type="radio" name="r4"><input type="radio" name="r4"><input type="radio" name="r4" checked></div>
+              <div class="rating-row"><label>Product gaps slowing sales or retention</label><input type="radio" name="r5"><input type="radio" name="r5" checked><input type="radio" name="r5"><input type="radio" name="r5"><input type="radio" name="r5"></div>
+              <div class="rating-row"><label>Fundraising — access to the right investors</label><input type="radio" name="r6"><input type="radio" name="r6"><input type="radio" name="r6" checked><input type="radio" name="r6"><input type="radio" name="r6"></div>
+              <div class="rating-row"><label>Fundraising — narrative, materials, or positioning</label><input type="radio" name="r7"><input type="radio" name="r7"><input type="radio" name="r7"><input type="radio" name="r7" checked><input type="radio" name="r7"></div>
+              <div class="rating-row"><label>Pricing strategy and packaging</label><input type="radio" name="r8"><input type="radio" name="r8"><input type="radio" name="r8"><input type="radio" name="r8" checked><input type="radio" name="r8"></div>
+              <div class="rating-row"><label>Competitive differentiation and positioning</label><input type="radio" name="r9"><input type="radio" name="r9" checked><input type="radio" name="r9"><input type="radio" name="r9"><input type="radio" name="r9"></div>
+              <div class="rating-row"><label>Managing cash / extending runway</label><input type="radio" name="r10"><input type="radio" name="r10"><input type="radio" name="r10" checked><input type="radio" name="r10"><input type="radio" name="r10"></div>
+              <div class="rating-row"><label>Scaling internal processes as the team grows</label><input type="radio" name="r11"><input type="radio" name="r11"><input type="radio" name="r11" checked><input type="radio" name="r11"><input type="radio" name="r11"></div>
+              <div class="rating-row"><label>Expanding into a new geography or market segment</label><input type="radio" name="r12"><input type="radio" name="r12" checked><input type="radio" name="r12"><input type="radio" name="r12"><input type="radio" name="r12"></div>
+            </div>
+
+            <div class="q-block">
+              <div class="q-question"><span class="q-number">4.</span> Is there a challenge you marked 4 or 5 that you haven't been able to address yet? What's missing — skill, network, time, budget, or clarity?</div>
+              <textarea class="form-group" style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:6px; font-size:14px; font-family:inherit; min-height:80px;">Hiring — we know we need a VP Sales or senior enterprise AE but we've never hired for this role. Missing the network to source strong candidates and the experience to evaluate them.</textarea>
+            </div>
+
+            <div class="q-block">
+              <div class="q-question"><span class="q-number">5.</span> Who is currently missing from your founding team or leadership bench — and what does that gap cost you?</div>
+              <div class="q-sub">Think about the next hire or capability that would have the highest leverage on growth or resilience.</div>
+              <textarea class="form-group" style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:6px; font-size:14px; font-family:inherit; min-height:80px;">Head of Sales. It costs us about $50K/month in deals that stall because nobody on the team knows how to run a procurement cycle or negotiate an MSA.</textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section B -->
+        <div class="q-section">
+          <div class="q-section-header" onclick="toggleSection(this)">
+            B — What Has & Hasn't Worked
+            <span class="chevron">▼</span>
+          </div>
+          <div class="q-section-body">
+            <div class="q-hint">Understanding what you've already tried is as important as understanding what you need — it helps us avoid wasting your time and focus on net-new leverage.</div>
+
+            <div class="q-block">
+              <div class="q-question"><span class="q-number">6.</span> In the past 6 months, describe one initiative you ran to solve a key challenge — and it didn't work as expected.</div>
+              <div class="q-sub">What did you try? What happened? What did you take away from it?</div>
+              <textarea class="form-group" style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:6px; font-size:14px; font-family:inherit; min-height:80px;" placeholder="What did you try? What happened?"></textarea>
+            </div>
+
+            <div class="q-block">
+              <div class="q-question"><span class="q-number">7.</span> What is one thing that has worked better than expected?</div>
+              <div class="q-sub">A channel, a hire, a partnership, a message — something that surprised you.</div>
+              <textarea class="form-group" style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:6px; font-size:14px; font-family:inherit; min-height:80px;" placeholder="What surprised you?"></textarea>
+            </div>
+
+            <div class="q-block">
+              <div class="q-question"><span class="q-number">8.</span> Have you worked with advisors, mentors, or consultants before?</div>
+              <div style="margin:10px 0;">
+                <label style="font-weight:normal; display:inline-flex; align-items:center; gap:6px; margin-right:14px;"><input type="checkbox"> Yes, formally (paid or equity)</label>
+                <label style="font-weight:normal; display:inline-flex; align-items:center; gap:6px; margin-right:14px;"><input type="checkbox" checked> Yes, informally</label>
+                <label style="font-weight:normal; display:inline-flex; align-items:center; gap:6px;"><input type="checkbox"> No</label>
+              </div>
+              <div class="q-sub">If yes — what made that relationship valuable, or not?</div>
+              <textarea class="form-group" style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:6px; font-size:14px; font-family:inherit; min-height:60px;" placeholder="What worked or didn't?"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section C -->
+        <div class="q-section">
+          <div class="q-section-header" onclick="toggleSection(this)">
+            C — The Right Introduction
+            <span class="chevron">▼</span>
+          </div>
+          <div class="q-section-body">
+            <div class="q-hint">Our LP network spans operators, executives, and investors across your key sectors. To connect you with the right people — not just familiar names — we need to understand exactly what a high-value introduction looks like for you today.</div>
+
+            <div class="q-block">
+              <div class="q-question"><span class="q-number">9.</span> You've shared who you want to reach. What specifically do you need from that first conversation?</div>
+              <div class="q-sub">e.g. a reference call, a pilot agreement, a fundraising intro, a co-sell, a warm path into their network...</div>
+              <textarea class="form-group" style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:6px; font-size:14px; font-family:inherit; min-height:80px;" placeholder="What do you need from that first conversation?"></textarea>
+            </div>
+
+            <div class="q-block">
+              <div class="q-question"><span class="q-number">10.</span> Describe your ideal customer introduction in one sentence.</div>
+              <div class="q-sub">Specific title + company type + context that makes them ready to buy or partner now.</div>
+              <textarea class="form-group" style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:6px; font-size:14px; font-family:inherit; min-height:60px;" placeholder="Your ideal intro..."></textarea>
+              <div class="q-sub" style="margin-top:12px;">What makes a customer introduction useless — what should we avoid?</div>
+              <textarea class="form-group" style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:6px; font-size:14px; font-family:inherit; min-height:60px;" placeholder="What to avoid..."></textarea>
+            </div>
+
+            <div class="q-block">
+              <div class="q-question"><span class="q-number">11.</span> Is there a specific deal, partnership, or account you're already pursuing where a warm LP introduction could make a real difference?</div>
+              <div class="q-sub">You don't need to name names — describe the situation and what an intro would unlock.</div>
+              <textarea class="form-group" style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:6px; font-size:14px; font-family:inherit; min-height:80px;" placeholder="Describe the situation..."></textarea>
+            </div>
+
+            <div class="q-block">
+              <div class="q-question"><span class="q-number">12.</span> Are you currently fundraising, or do you anticipate raising in the next 6-12 months?</div>
+              <div style="margin:10px 0;">
+                <label style="font-weight:normal; display:inline-flex; align-items:center; gap:6px; margin-right:14px;"><input type="radio" name="fundraising"> Actively fundraising now</label>
+                <label style="font-weight:normal; display:inline-flex; align-items:center; gap:6px; margin-right:14px;"><input type="radio" name="fundraising" checked> Planning to raise in 6-12 months</label><br>
+                <label style="font-weight:normal; display:inline-flex; align-items:center; gap:6px; margin-right:14px; margin-top:6px;"><input type="radio" name="fundraising"> Not planning a raise</label>
+                <label style="font-weight:normal; display:inline-flex; align-items:center; gap:6px; margin-top:6px;"><input type="radio" name="fundraising"> Exploratory conversations only</label>
+              </div>
+              <div class="q-sub">If yes or soon — what's your biggest friction point in the fundraising process right now?</div>
+              <textarea class="form-group" style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:6px; font-size:14px; font-family:inherit; min-height:60px;" placeholder="Biggest friction..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section D -->
+        <div class="q-section">
+          <div class="q-section-header" onclick="toggleSection(this)">
+            D — Mentorship Priorities & Preferred Format
+            <span class="chevron">▼</span>
+          </div>
+          <div class="q-section-body">
+            <div class="q-hint">We want to design a program that is genuinely useful — not a once-a-quarter check-in. This section helps us match you with the right people, in the right format, on the topics that matter most right now.</div>
+
+            <div class="q-block">
+              <div class="q-question"><span class="q-number">13.</span> If you could get one hour with the perfect expert tomorrow, what would you talk about?</div>
+              <div class="q-sub">Be as specific as possible — what's the exact question you'd walk in with?</div>
+              <textarea class="form-group" style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:6px; font-size:14px; font-family:inherit; min-height:80px;" placeholder="Your one question..."></textarea>
+            </div>
+
+            <div class="q-block">
+              <div class="q-question"><span class="q-number">14.</span> What topic or capability do you most need to build internally over the next 12 months?</div>
+              <div class="q-sub">Something that shouldn't always depend on external support — a skill, a process, a function.</div>
+              <textarea class="form-group" style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:6px; font-size:14px; font-family:inherit; min-height:80px;" placeholder="What to build internally..."></textarea>
+            </div>
+
+            <div class="q-block">
+              <div class="q-question"><span class="q-number">15.</span> Which session formats would be most valuable for you?</div>
+              <div class="q-sub">From a quick 30-min call to a full leadership offsite — pick what fits your bandwidth.</div>
+              <table class="format-table">
+                <tr class="format-cat"><td colspan="4">1:1 Individual — One founder, one LP</td></tr>
+                <tr><td style="width:30px;"><input type="checkbox" checked></td><td style="width:200px;"><strong>Office Hours</strong></td><td style="width:80px;">30 min</td><td>One burning question, no prep needed. Fast, targeted unblocking.</td></tr>
+                <tr><td><input type="checkbox" checked></td><td><strong>Deep-Dive Session</strong></td><td>60-90 min</td><td>Focused on one challenge. Founder prepares a one-pager.</td></tr>
+                <tr><td><input type="checkbox"></td><td><strong>Pitch & Materials Review</strong></td><td>45 min</td><td>LP reviews deck async. Live debrief and feedback.</td></tr>
+                <tr><td><input type="checkbox" checked></td><td><strong>Warm Intro Session</strong></td><td>20 min</td><td>LP opens a specific door. Short debrief to prepare.</td></tr>
+                <tr><td><input type="checkbox"></td><td><strong>Shadow Day</strong></td><td>Half day</td><td>Founder joins an LP for part of their day.</td></tr>
+                <tr><td><input type="checkbox"></td><td><strong>Dedicated Advisory</strong></td><td>Quarterly</td><td>Monthly 1h check-in over a full quarter.</td></tr>
+                <tr><td><input type="checkbox"></td><td><strong>Peer Founder Pairing</strong></td><td>Ongoing</td><td>Two founders at similar stages — not LP-led.</td></tr>
+                <tr class="format-cat"><td colspan="4">Small Group — 2 to 5 founders + 1 LP</td></tr>
+                <tr><td><input type="checkbox" checked></td><td><strong>Cohort Roundtable</strong></td><td>90 min</td><td>3-5 founders share one challenge each. LP facilitates.</td></tr>
+                <tr><td><input type="checkbox"></td><td><strong>Live Deal Workshop</strong></td><td>90 min</td><td>Founders bring a real prospect. Group co-develops the approach.</td></tr>
+                <tr><td><input type="checkbox"></td><td><strong>Fundraising Prep Circle</strong></td><td>2 hours</td><td>Founders pitch each other. Hard questions, investor lens.</td></tr>
+                <tr><td><input type="checkbox"></td><td><strong>Sales Role-Play</strong></td><td>90 min</td><td>LP plays the buyer. Practice pitch and objection handling.</td></tr>
+                <tr><td><input type="checkbox"></td><td><strong>Hiring Clinic</strong></td><td>90 min</td><td>Job descriptions, sourcing, evaluation, and offer strategy.</td></tr>
+                <tr class="format-cat"><td colspan="4">Leadership Team — LP works with the full exec team</td></tr>
+                <tr><td><input type="checkbox"></td><td><strong>Strategy Offsite</strong></td><td>Full day</td><td>LP facilitates a leadership team strategy session.</td></tr>
+                <tr><td><input type="checkbox"></td><td><strong>OKR Review</strong></td><td>2 hours</td><td>LP challenges priorities and surfaces what's missing.</td></tr>
+                <tr><td><input type="checkbox"></td><td><strong>Board Prep Workshop</strong></td><td>2 hours</td><td>LP plays board member. Full team presents and gets grilled.</td></tr>
+                <tr class="format-cat"><td colspan="4">Full Portfolio — All companies + LP network</td></tr>
+                <tr><td><input type="checkbox"></td><td><strong>LP x Portfolio Mixer</strong></td><td>Evening</td><td>Informal networking. Relationship-building first.</td></tr>
+                <tr><td><input type="checkbox" checked></td><td><strong>Quarterly Summit</strong></td><td>Half day</td><td>Structured updates followed by open Q&A with LPs.</td></tr>
+                <tr><td><input type="checkbox"></td><td><strong>Speed Mentoring</strong></td><td>2 hours</td><td>Rotate through 4-5 LPs in 15-min slots.</td></tr>
+              </table>
+              <div class="form-group" style="margin-top:12px;"><label>Anything specific on timing, cadence, or format?</label><textarea style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:6px; font-size:14px; font-family:inherit; min-height:60px;" placeholder="Preferences..."></textarea></div>
+            </div>
+
+            <div class="q-block">
+              <div class="q-question"><span class="q-number">16.</span> Which topics are your highest priorities for mentorship in the next 6 months?</div>
+              <div class="q-sub">Flag the ones that keep you up at night.</div>
+              <div style="margin-top:10px;">
+                <p style="font-weight:700; color:var(--mid); margin-bottom:6px; font-size:12px; text-transform:uppercase;">Strategy & Positioning</p>
+                <div class="check-grid">
+                  <label><input type="checkbox" checked> ICP & Market Focus</label>
+                  <label><input type="checkbox"> Sales Motion & Repeatability</label>
+                  <label><input type="checkbox"> Defensibility & Moat</label>
+                  <label><input type="checkbox"> Product-Market Fit Signal</label>
+                </div>
+                <p style="font-weight:700; color:var(--mid); margin:14px 0 6px; font-size:12px; text-transform:uppercase;">Go-to-Market</p>
+                <div class="check-grid">
+                  <label><input type="checkbox"> Unit Economics</label>
+                  <label><input type="checkbox"> Channel Strategy</label>
+                  <label><input type="checkbox" checked> Pricing Architecture</label>
+                  <label><input type="checkbox"> Net Revenue Retention</label>
+                </div>
+                <p style="font-weight:700; color:var(--mid); margin:14px 0 6px; font-size:12px; text-transform:uppercase;">Team & Org Design</p>
+                <div class="check-grid">
+                  <label><input type="checkbox"> Constraint Mapping</label>
+                  <label><input type="checkbox"> Role Clarity & Accountability</label>
+                  <label><input type="checkbox"> Retention & Talent Risk</label>
+                  <label><input type="checkbox" checked> Hiring at Scale</label>
+                </div>
+                <p style="font-weight:700; color:var(--mid); margin:14px 0 6px; font-size:12px; text-transform:uppercase;">Finance & Operations</p>
+                <div class="check-grid">
+                  <label><input type="checkbox"> Burn & Runway Modeling</label>
+                  <label><input type="checkbox"> Unit Economics at Scale</label>
+                  <label><input type="checkbox"> Financial Infrastructure</label>
+                  <label><input type="checkbox" checked> Fundraise Readiness</label>
+                </div>
+                <p style="font-weight:700; color:var(--mid); margin:14px 0 6px; font-size:12px; text-transform:uppercase;">Product & Technology</p>
+                <div class="check-grid">
+                  <label><input type="checkbox"> Architecture & Scalability</label>
+                  <label><input type="checkbox"> Shipping Velocity</label>
+                  <label><input type="checkbox"> Data & Decision Infrastructure</label>
+                  <label><input type="checkbox"> Product Gaps Costing You Deals</label>
+                </div>
+                <p style="font-weight:700; color:var(--mid); margin:14px 0 6px; font-size:12px; text-transform:uppercase;">Governance & Legal</p>
+                <div class="check-grid">
+                  <label><input type="checkbox"> Cap Table & Corporate Structure</label>
+                  <label><input type="checkbox"> Contracts & IP</label>
+                  <label><input type="checkbox"> Board Composition & Governance</label>
+                  <label><input type="checkbox"> Compliance & Enterprise Readiness</label>
+                </div>
+              </div>
+              <div class="form-group" style="margin-top:12px;"><label>Any topic you'd like to flag as urgent — or one that's missing?</label><textarea style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:6px; font-size:14px; font-family:inherit; min-height:60px;" placeholder="Urgent or missing topics..."></textarea></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section E -->
+        <div class="q-section">
+          <div class="q-section-header" onclick="toggleSection(this)">
+            E — One Last Thing
+            <span class="chevron">▼</span>
+          </div>
+          <div class="q-section-body">
+            <div class="q-block">
+              <div class="q-question"><span class="q-number">17.</span> What's the question no one from Amiral has asked you yet — that you wish they would?</div>
+              <textarea class="form-group" style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:6px; font-size:14px; font-family:inherit; min-height:80px;" placeholder="The unasked question..."></textarea>
+            </div>
+
+            <div class="q-block">
+              <div class="q-question"><span class="q-number">18.</span> Is there anything you're worried about or uncomfortable with when it comes to a mentorship program with your investors' LP network?</div>
+              <div class="q-sub">We'd rather know now so we can address it before we begin.</div>
+              <textarea class="form-group" style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:6px; font-size:14px; font-family:inherit; min-height:80px;" placeholder="Any concerns..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; margin-top:20px;">
+          <div style="color:var(--muted); font-size:13px;">Auto-saved as draft. Use "Save Changes" to create a new version visible to Amiral.</div>
+          <div style="display:flex; gap:10px;">
+            <button class="btn btn-secondary">Save as Draft</button>
+            <button class="btn btn-primary">Save Changes</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== ADMIN QUESTIONNAIRE RESPONSES ===== -->
+      <div id="admin-questionnaires" class="page">
+        <h1 class="page-title">Questionnaire Responses</h1>
+        <p class="page-sub">Deep-Dive Questionnaire submissions from portfolio founders. Use these to inform matching.</p>
+
+        <table style="background:white; border-radius:8px; overflow:hidden;">
+          <thead><tr><th>Company</th><th>Founder</th><th>Version</th><th>Last Updated</th><th>Completion</th><th>Top Blockers (4-5 rated)</th><th></th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Maket</strong></td>
+              <td>Jamie Rivera</td>
+              <td>v2 <span class="version-badge version-current" style="margin-left:4px;">Current</span></td>
+              <td>Apr 15, 2026</td>
+              <td><div class="progress-wrap" style="width:80px; display:inline-block; vertical-align:middle;"><div class="progress-bar" style="width:100%;"></div></div> 100%</td>
+              <td><span class="tag tag-red">Hiring</span> <span class="tag tag-red">Pricing</span> <span class="tag tag-yellow">Fundraising narrative</span></td>
+              <td><a href="#">View full</a> · <a href="#">Compare v1</a></td>
+            </tr>
+            <tr>
+              <td><strong>Boost Security</strong></td>
+              <td>Alex Kim</td>
+              <td>v1</td>
+              <td>Apr 10, 2026</td>
+              <td><div class="progress-wrap" style="width:80px; display:inline-block; vertical-align:middle;"><div class="progress-bar" style="width:80%;"></div></div> 80%</td>
+              <td><span class="tag tag-red">Pipeline conversion</span> <span class="tag tag-red">Pricing</span></td>
+              <td><a href="#">View full</a></td>
+            </tr>
+            <tr>
+              <td><strong>Maxa</strong></td>
+              <td>Sarah Dubois</td>
+              <td>v1</td>
+              <td>Apr 8, 2026</td>
+              <td><div class="progress-wrap" style="width:80px; display:inline-block; vertical-align:middle;"><div class="progress-bar" style="width:100%;"></div></div> 100%</td>
+              <td><span class="tag tag-red">Hiring</span> <span class="tag tag-red">Process scaling</span></td>
+              <td><a href="#">View full</a></td>
+            </tr>
+            <tr>
+              <td><strong>Heylist</strong></td>
+              <td>—</td>
+              <td>—</td>
+              <td>—</td>
+              <td><div class="progress-wrap" style="width:80px; display:inline-block; vertical-align:middle;"><div class="progress-bar" style="width:0%;"></div></div> 0%</td>
+              <td style="color:var(--muted);">Not started</td>
+              <td><a href="#">Send reminder</a></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="card" style="margin-top:24px;">
+          <div class="card-title" style="margin-bottom:14px;">Cross-Portfolio Challenge Heatmap</div>
+          <div class="q-sub" style="margin-bottom:14px;">Aggregated severity ratings across all submitted questionnaires. Darker = more critical across the portfolio.</div>
+          <div class="rating-header" style="grid-template-columns: 1fr 60px 60px 60px 60px;">
+            <span></span><span>Maket</span><span>Boost</span><span>Maxa</span><span>Avg</span>
+          </div>
+          <div class="rating-row" style="grid-template-columns: 1fr 60px 60px 60px 60px; font-size:13px;"><label>Closing pipeline</label><span style="text-align:center; color:var(--yellow);">4</span><span style="text-align:center; color:var(--red);">5</span><span style="text-align:center;">3</span><span style="text-align:center; font-weight:700; color:var(--yellow);">4.0</span></div>
+          <div class="rating-row" style="grid-template-columns: 1fr 60px 60px 60px 60px; font-size:13px;"><label>Hiring</label><span style="text-align:center; color:var(--red);">5</span><span style="text-align:center;">3</span><span style="text-align:center; color:var(--red);">5</span><span style="text-align:center; font-weight:700; color:var(--red);">4.3</span></div>
+          <div class="rating-row" style="grid-template-columns: 1fr 60px 60px 60px 60px; font-size:13px;"><label>Pricing strategy</label><span style="text-align:center; color:var(--yellow);">4</span><span style="text-align:center; color:var(--yellow);">4</span><span style="text-align:center;">3</span><span style="text-align:center; font-weight:700; color:var(--yellow);">3.7</span></div>
+          <div class="rating-row" style="grid-template-columns: 1fr 60px 60px 60px 60px; font-size:13px;"><label>Fundraising narrative</label><span style="text-align:center; color:var(--yellow);">4</span><span style="text-align:center;">2</span><span style="text-align:center; color:var(--yellow);">4</span><span style="text-align:center; font-weight:700;">3.3</span></div>
+          <div class="rating-row" style="grid-template-columns: 1fr 60px 60px 60px 60px; font-size:13px;"><label>Scaling processes</label><span style="text-align:center;">3</span><span style="text-align:center;">3</span><span style="text-align:center; color:var(--red);">5</span><span style="text-align:center; font-weight:700; color:var(--yellow);">3.7</span></div>
+        </div>
+      </div>
+
+      <!-- ===== ADMIN DASHBOARD ===== -->
+      <div id="admin-dashboard" class="page">
+        <h1 class="page-title">Admin Dashboard</h1>
+        <p class="page-sub">Compass program health, April 2026.</p>
+
+        <div class="grid grid-4" style="margin-bottom:24px;">
+          <div class="kpi"><div class="kpi-label">Active LPs</div><div class="kpi-value">22</div><div class="kpi-delta">+7 this month</div></div>
+          <div class="kpi"><div class="kpi-label">Active Portcos</div><div class="kpi-value">4</div><div class="kpi-delta">All onboarded</div></div>
+          <div class="kpi"><div class="kpi-label">Open Needs</div><div class="kpi-value">7</div><div class="kpi-delta">3 awaiting match</div></div>
+          <div class="kpi"><div class="kpi-label">Sessions This Month</div><div class="kpi-value">6</div><div class="kpi-delta">+3 vs last</div></div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-title" style="margin-bottom:14px;">Match Funnel (April)</div>
+            <div style="margin:8px 0;">Proposed<div class="progress-wrap"><div class="progress-bar" style="width:100%; background:var(--navy);"></div></div><span style="font-size:12px; color:var(--muted);">12 matches</span></div>
+            <div style="margin:8px 0;">Double-opt-in accepted<div class="progress-wrap"><div class="progress-bar" style="width:75%; background:var(--mid);"></div></div><span style="font-size:12px; color:var(--muted);">9 matches</span></div>
+            <div style="margin:8px 0;">Session scheduled<div class="progress-wrap"><div class="progress-bar" style="width:58%;"></div></div><span style="font-size:12px; color:var(--muted);">7 matches</span></div>
+            <div style="margin:8px 0;">Session completed<div class="progress-wrap"><div class="progress-bar" style="width:50%; background:var(--green);"></div></div><span style="font-size:12px; color:var(--muted);">6 matches</span></div>
+          </div>
+          <div class="card">
+            <div class="card-title" style="margin-bottom:14px;">LP Capacity Heat Map</div>
+            <div style="padding:6px 0;">Sarah Chen <span class="tag tag-green">4h / 8h</span></div>
+            <div style="padding:6px 0;">Marcus Reid <span class="tag tag-yellow">6h / 8h</span></div>
+            <div style="padding:6px 0;">Priya Patel <span class="tag tag-red">8h / 8h — full</span></div>
+            <div style="padding:6px 0;">Elena Vasquez <span class="tag tag-green">2h / 10h</span></div>
+            <div style="padding:6px 0;">David Kim <span class="tag tag-green">0h / 6h</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title" style="margin-bottom:14px;">Recent Feedback</div>
+          <table>
+            <thead><tr><th>From</th><th>Session</th><th>Rating</th><th>Excerpt</th></tr></thead>
+            <tbody>
+              <tr><td>Maxa</td><td>Marcus Reid</td><td>★ 5</td><td style="font-style:italic; color:var(--muted);">"Exactly the hiring playbook we needed — saved months."</td></tr>
+              <tr><td>Heylist</td><td>Elena Vasquez</td><td>★ 4</td><td style="font-style:italic; color:var(--muted);">"Very helpful on activation loops. Want a follow-up."</td></tr>
+              <tr><td>Sarah Chen (LP)</td><td>Maxa ERP pricing</td><td>★ 5</td><td style="font-style:italic; color:var(--muted);">"Prepared founder, clear ask, great conversation."</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== ADMIN ORCHESTRATION ===== -->
+      <div id="admin-orchestration" class="page">
+        <h1 class="page-title">Match Orchestration</h1>
+        <p class="page-sub">Match open needs with candidate LPs. Side-by-side view.</p>
+        <div class="panel">
+          <div class="panel-col">
+            <h4>Open Need</h4>
+            <div style="padding:14px; background:white; border:1px solid var(--border); border-radius:6px;">
+              <strong style="color:var(--navy);">Maket — Enterprise GTM motion</strong>
+              <div style="color:var(--muted); font-size:13px; margin:4px 0;">Submitted Apr 10 · High urgency · Time window: 4 weeks</div>
+              <p style="font-size:14px; margin-top:10px;">Moving from PLG-only to hybrid enterprise motion. Need operator who's run this playbook in B2B SaaS Series A → B.</p>
+            </div>
+          </div>
+          <div class="panel-col">
+            <h4>Candidate LPs (3)</h4>
+            <div style="padding:12px; background:white; border:1px solid var(--border); border-radius:6px; margin-bottom:8px;">
+              <strong>Sarah Chen</strong> <span class="tag tag-green">Great fit</span><br>
+              <span style="color:var(--muted); font-size:12px;">ex-Snyk GTM · Available 4h</span>
+              <div style="margin-top:8px;"><button class="btn btn-primary" style="padding:6px 12px; font-size:12px;">Propose</button></div>
+            </div>
+            <div style="padding:12px; background:white; border:1px solid var(--border); border-radius:6px; margin-bottom:8px;">
+              <strong>Marcus Reid</strong> <span class="tag tag-yellow">Good fit</span><br>
+              <span style="color:var(--muted); font-size:12px;">ex-Datadog Sales · Available 2h</span>
+              <div style="margin-top:8px;"><button class="btn btn-secondary" style="padding:6px 12px; font-size:12px;">Propose</button></div>
+            </div>
+            <div style="padding:12px; background:white; border:1px solid var(--border); border-radius:6px;">
+              <strong>Priya Patel</strong> <span class="tag tag-red">Full capacity</span><br>
+              <span style="color:var(--muted); font-size:12px;">Fundraising focus · 0h available</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:20px;">
+          <div class="card-title" style="margin-bottom:14px;">Compose Match Proposal — Sarah Chen → Maket</div>
+          <div class="form-group"><label>Match Reason (visible to both sides)</label><textarea>Sarah led the exact PLG-to-enterprise motion you're planning. She's seen every failure mode and has a concrete playbook — perfect fit.</textarea></div>
+          <button class="btn btn-primary">Send Match Proposal</button>
+        </div>
+      </div>
+
+      <!-- ===== ADMIN USERS ===== -->
+      <div id="admin-users" class="page">
+        <h1 class="page-title">User Management</h1>
+        <p class="page-sub">Provision LPs, founders, and admins.</p>
+        <div style="display:flex; gap:10px; margin-bottom:16px;">
+          <button class="btn btn-primary">+ Invite LP</button>
+          <button class="btn btn-secondary">+ Invite Founder</button>
+        </div>
+        <table style="background:white; border-radius:8px; overflow:hidden;">
+          <thead><tr><th>Name</th><th>Role</th><th>Status</th><th>Joined</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr><td>Sarah Chen</td><td>LP</td><td><span class="tag tag-green">Active</span></td><td>Apr 5, 2026</td><td><a href="#">Edit</a> · <a href="#">Deactivate</a></td></tr>
+            <tr><td>Marcus Reid</td><td>LP</td><td><span class="tag tag-green">Active</span></td><td>Apr 3, 2026</td><td><a href="#">Edit</a> · <a href="#">Deactivate</a></td></tr>
+            <tr><td>Priya Patel</td><td>LP</td><td><span class="tag tag-yellow">Invited</span></td><td>—</td><td><a href="#">Resend</a></td></tr>
+            <tr><td>Jamie Rivera</td><td>Founder (Maket)</td><td><span class="tag tag-green">Active</span></td><td>Apr 1, 2026</td><td><a href="#">Edit</a></td></tr>
+            <tr><td>Alex Kim</td><td>Founder (Boost)</td><td><span class="tag tag-green">Active</span></td><td>Apr 2, 2026</td><td><a href="#">Edit</a></td></tr>
+            <tr><td>Julie Lacasse</td><td>Admin</td><td><span class="tag tag-green">Active</span></td><td>Mar 15, 2026</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ===== ADMIN FEEDBACK ===== -->
+      <div id="admin-feedback" class="page">
+        <h1 class="page-title">Feedback Review</h1>
+        <p class="page-sub">All post-session feedback from LPs and founders.</p>
+        <div style="display:flex; gap:10px; margin-bottom:16px;">
+          <select style="padding:8px; border:1px solid var(--border); border-radius:4px;"><option>All portcos</option></select>
+          <select style="padding:8px; border:1px solid var(--border); border-radius:4px;"><option>All LPs</option></select>
+          <button class="btn btn-secondary">Export CSV</button>
+        </div>
+        <table style="background:white; border-radius:8px; overflow:hidden;">
+          <thead><tr><th>Date</th><th>Portco</th><th>LP</th><th>From</th><th>Rating</th><th>Comment</th></tr></thead>
+          <tbody>
+            <tr><td>Mar 20</td><td>Maxa</td><td>Marcus Reid</td><td>Founder</td><td>★★★★★</td><td style="font-style:italic;">"Exactly the hiring playbook we needed — saved months."</td></tr>
+            <tr><td>Mar 20</td><td>Maxa</td><td>Marcus Reid</td><td>LP</td><td>★★★★☆</td><td style="font-style:italic;">"Founder was super prepared. Good session."</td></tr>
+            <tr><td>Feb 22</td><td>Heylist</td><td>Elena Vasquez</td><td>Founder</td><td>★★★★☆</td><td style="font-style:italic;">"Very helpful on activation. Want follow-up."</td></tr>
+            <tr><td>Feb 15</td><td>Maxa</td><td>Sarah Chen</td><td>LP</td><td>★★★★★</td><td style="font-style:italic;">"Clear ask, great conversation."</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  function nav(pageId, role) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    if (pageId === 'landing') {
+      document.getElementById('landing').classList.add('active');
+      document.getElementById('shell').style.display = 'none';
+      return;
+    }
+    document.getElementById('shell').style.display = 'block';
+    document.getElementById(pageId).classList.add('active');
+    if (role) switchRole(role);
+    // Update sidebar active state
+    document.querySelectorAll('.sidebar a').forEach(a => a.classList.remove('active'));
+    const link = document.querySelector(`.sidebar a[data-page="${pageId}"]`);
+    if (link) link.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function toggleSection(headerEl) {
+    headerEl.classList.toggle('open');
+    const body = headerEl.nextElementSibling;
+    body.classList.toggle('open');
+  }
+
+  function switchRole(role) {
+    ['lp', 'founder', 'admin'].forEach(r => {
+      document.getElementById('sidebar-' + r).style.display = (r === role) ? 'block' : 'none';
+      document.getElementById('role-' + r).classList.toggle('active', r === role);
+    });
+    const names = { lp: { name: 'Sarah Chen', initials: 'SC' }, founder: { name: 'Jamie Rivera', initials: 'JR' }, admin: { name: 'Julie Lacasse', initials: 'JL' } };
+    document.getElementById('user-name').textContent = names[role].name;
+    document.getElementById('user-avatar').textContent = names[role].initials;
+    // if switching role via topbar, also navigate to that role's dashboard
+    const current = document.querySelector('.page.active');
+    if (current && !current.id.startsWith(role + '-') && current.id !== 'landing') {
+      nav(role + '-dashboard', role);
+    }
+  }
+</script>
+</body>
+</html>
